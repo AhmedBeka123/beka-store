@@ -4,7 +4,7 @@
   "tagline": "موبايلات جديدة ومستعملة بأفضل سعر",
   "whatsapp": "201000000000",
   "address": "القاهرة، مصر",
-  "updatedAt": "2026-11-30T03:00:00.000Z",
+  "updatedAt": "2026-11-30T20:23:09.713Z",
   "ticker": [
    "ضمان على كل الأجهزة",
    "أحسن أسعار في السوق",
@@ -30,6 +30,23 @@
   ]
  },
  "products": [
+  {
+   "id": "pmx3ptalvaua",
+   "name": "Iphone 15promax",
+   "brand": "أخرى",
+   "category": "phones",
+   "condition": "used",
+   "price": 45000,
+   "storage": "256",
+   "color": "Silver",
+   "tax": "exempt",
+   "sim": "شريحه",
+   "battery": "٨٦",
+   "warranty": "١٠ ايام",
+   "notes": "بالعلبة والوصله",
+   "available": true,
+   "image": ""
+  },
   {
    "id": "p1",
    "name": "iPhone 17 Pro Max",
