@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة التحكم — Beka Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E9EBED;--card:#fff;--line:#CDD1D5;--ink:#0E1D21;--mute:#5E6469;--acc:#24535B;--ok:#1fa96b;--warn:#d98a00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Cairo,Tahoma,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,14px)}
+header{background:linear-gradient(115deg,#0E1D21,#122E34 60%,#3d5761);color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px max(4vw,14px)}
+.logo{font-weight:800;font-size:20px}.logo b{color:#e2b866}
+header a{color:#ABAFB5;font-size:14px}
+h1{font-size:26px;margin:22px 0 6px}h2{font-size:20px;margin:0 0 12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+input,select,textarea{width:100%;font:16px Cairo,sans-serif;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:44px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #677E8Aaa;outline-offset:1px}
+.ltr{direction:ltr;text-align:left}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.full{grid-column:1/-1}
+.hint{color:var(--mute);font-size:14px;margin:4px 0 0}
+button,.b{font:700 15px Cairo,sans-serif;border:0;border-radius:10px;padding:9px 18px;min-height:44px;cursor:pointer;background:var(--ink);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.b2{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.acc{background:var(--acc)}
+.okb{background:var(--ok)}
+.del{background:#fff;color:#c62f24;border:1px solid #f3c9c5}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tabs{display:flex;gap:6px;margin:16px 0 0;flex-wrap:wrap}
+.tabs button{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.status{position:sticky;top:0;z-index:4;background:#EEF3F4;border:1px solid #677E8A;color:#122E34;border-radius:12px;padding:10px 14px;margin:14px 0;display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.status.on{display:flex}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0E1D21;color:#fff;padding:12px 20px;border-radius:12px;font-weight:600;z-index:20;display:none;max-width:92vw}
+.toast.on{display:block}
+.toast.err{background:#c62f24}
+table{width:100%;border-collapse:collapse;font-size:15px}
+#rows td:first-child,thead th:first-child{display:none}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+th{font-size:13px;color:var(--mute)}
+td.n{white-space:nowrap}
+.th{width:48px;height:48px;border-radius:10px;background:#DEE1E4;object-fit:cover;display:block}
+.pin{width:120px;min-height:38px;padding:6px 8px}
+.pill{font-size:12px;padding:2px 8px;border-radius:999px;background:#DEE1E4;white-space:nowrap}
+.pill.n{background:#dff6ea;color:#11734a}.pill.u{background:#fff1d6;color:#8a5a00}.pill.x{background:#fde2df;color:#b3271c}
+.sw{display:inline-flex;align-items:center;gap:6px;font-size:14px;cursor:pointer}
+.sw input{width:20px;height:20px;min-height:0}
+dialog{border:0;border-radius:18px;padding:0;width:min(760px,96vw);max-height:92vh}
+dialog::backdrop{background:#0E1D2199}
+dialog form{padding:18px}
+.pv{display:flex;gap:12px;align-items:center}
+.pv img{width:90px;height:90px;border-radius:12px;object-fit:cover;background:#DEE1E4}
+.hidden{display:none!important}
+.lg{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px}
+.lg img,.lg .ph{width:48px;height:48px;object-fit:contain;border-radius:10px;background:#DEE1E4;flex:none}
+.lg b{flex:1;direction:ltr;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lg label.b{margin:0;min-height:38px;padding:4px 12px}
+ol li{margin-bottom:6px}
+code{background:#DEE1E4;padding:1px 6px;border-radius:6px;direction:ltr;display:inline-block}
+@media(max-width:700px){thead{display:none}tr{display:grid;grid-template-columns:56px 1fr;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}td{border:0;padding:2px 0}tr{grid-template-columns:1fr}.pin{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="logo">Beka <b>Store</b> · لوحة التحكم</span><a href="./" target="_blank">↗ فتح الموقع</a></div></header>
+
+<div class="wrap">
+  <!-- CONNECT -->
+  <section id="connect" class="hidden">
+    <h1>تسجيل الدخول للوحة التحكم</h1>
+    <div class="box">
+      <div class="g">
+        <div><label for="cRepo">اسم الـ Repository</label><input id="cRepo" class="ltr" placeholder="username/beka-store"></div>
+        <div><label for="cBranch">الفرع (Branch)</label><input id="cBranch" class="ltr" value="main"></div>
+        <div class="full"><label for="cToken">GitHub Token</label><input id="cToken" class="ltr" type="password" placeholder="github_pat_..."><p class="hint">التوكن بيتحفظ على الجهاز ده بس، ومحدش غيرك يقدر يعدل المنتجات من غيره.</p></div>
+      </div>
+      <div class="acts" style="margin-top:14px"><button class="acc" id="cGo">دخول</button></div>
+    </div>
+    <details class="box"><summary><b>إزاي أعمل Token؟</b></summary>
+      <ol>
+        <li>ادخل على <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a></li>
+        <li>اكتب أي اسم، وخلي المدة <b>No expiration</b> أو سنة.</li>
+        <li>في <b>Repository access</b> اختار <b>Only select repositories</b> واختار الـ repo بتاع الموقع.</li>
+        <li>في <b>Permissions → Contents</b> اختار <b>Read and write</b>.</li>
+        <li>اضغط <b>Generate token</b> وانسخه وحطه هنا.</li>
+      </ol>
+    </details>
+  </section>
+
+  <!-- APP -->
+  <section id="app" class="hidden">
+    <div class="status" id="dirty"><span>عندك تعديلات لسه متنشرتش على الموقع.</span><span class="acts"><button class="b2" id="discard">إلغاء التعديلات</button><button class="okb" id="save">💾 نشر التعديلات</button></span></div>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="products" aria-selected="true">المنتجات</button>
+      <button role="tab" data-tab="settings" aria-selected="false">إعدادات المتجر</button>
+      <button role="tab" data-tab="logos" aria-selected="false">شعارات الماركات</button>
+      <button role="tab" data-tab="backup" aria-selected="false">نسخة احتياطية</button>
+    </div>
+
+    <div data-panel="products" class="box">
+      <div class="acts" style="justify-content:space-between;margin-bottom:12px">
+        <h2 style="margin:0">المنتجات <span id="count" class="pill"></span></h2>
+        <button class="acc" id="add">＋ إضافة موبايل / منتج</button>
+      </div>
+      <div class="g" style="margin-bottom:10px">
+        <input id="fq" type="search" placeholder="بحث…">
+        <select id="fcat"><option value="">كل الأقسام</option></select>
+        <select id="fcond"><option value="">جديد ومستعمل</option><option value="new">جديد</option><option value="used">مستعمل</option></select>
+      </div>
+      <table><thead><tr><th></th><th>المنتج</th><th>الحالة</th><th>السعر (ج.م)</th><th>متوفر</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+      <p class="hint">تقدر تغير السعر مباشرة من الجدول. بعد ما تخلص اضغط «نشر التعديلات».</p>
+    </div>
+
+    <div data-panel="settings" class="box hidden">
+      <h2>إعدادات المتجر</h2>
+      <div class="g">
+        <div><label for="sName">اسم المتجر</label><input id="sName"></div>
+        <div><label for="sWa">رقم الواتساب (بالكود الدولي)</label><input id="sWa" class="ltr" placeholder="201xxxxxxxxx"></div>
+        <div class="full"><label for="sAbout">نبذة عن المحل (في الفوتر)</label><input id="sAbout" placeholder="بيكا ستور لكل أنواع الموبايلات"></div>
+        <div><label for="sAddr">العنوان (المدينة / المنطقة)</label><input id="sAddr" placeholder="6 أكتوبر، الجيزة"></div>
+        <div><label for="sAddr2">العنوان بالتفصيل</label><input id="sAddr2" placeholder="الشارع، المول، علامة مميزة"></div>
+        <div class="full"><label for="sPhones">أرقام التواصل</label><textarea id="sPhones" rows="4" class="ltr" style="direction:rtl;text-align:right" placeholder="مبيعات: 01000000000"></textarea><p class="hint">كل رقم في سطر بالشكل ده: <code>مبيعات: 01000000000</code>. أول رقم هو اللي زرار «اتصل» في الموبايل بيتصل بيه.</p></div>
+        <div><label for="sIg">لينك Instagram</label><input id="sIg" class="ltr" placeholder="https://instagram.com/..."></div>
+        <div><label for="sFb">لينك Facebook</label><input id="sFb" class="ltr" placeholder="https://facebook.com/..."></div>
+        <div><label for="sTt">لينك TikTok</label><input id="sTt" class="ltr" placeholder="https://tiktok.com/@..."></div>
+        <div class="full"><label for="sTicker">كلام الشريط اللي بيلف فوق</label><textarea id="sTicker" rows="5" placeholder="كل جملة في سطر لوحدها"></textarea><p class="hint">كل سطر جملة لوحدها. لو سبته فاضي الشريط هيختفي.</p></div>
+      </div>
+      <div class="acts" style="margin-top:14px"><button id="sApply">تطبيق</button></div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+      <p class="hint">متصل بـ <code id="who"></code></p>
+      <button class="del" id="logout">تسجيل خروج من الجهاز ده</button>
+    </div>
+
+    <div data-panel="logos" class="box hidden">
+      <h2>شعارات الماركات</h2>
+      <p class="hint">ارفع لوجو كل ماركة (PNG بخلفية شفافة أو SVG أحسن). هيظهر على تاب الماركة وجنب عنوان القسم في الموقع.</p>
+      <div class="acts" style="margin:12px 0"><input id="newBrand" class="ltr" placeholder="اسم ماركة جديدة" style="max-width:260px"><button class="b2" id="addBrand">إضافة</button></div>
+      <div id="logoRows" class="g"></div>
+    </div>
+    <div data-panel="backup" class="box hidden">
+      <h2>نسخة احتياطية</h2>
+      <p class="hint">نزّل نسخة من كل المنتجات، أو ارفع نسخة قديمة مكان الحالية.</p>
+      <div class="acts" style="margin-top:10px"><button class="b2" id="exp">⬇ تنزيل نسخة JSON</button><label class="b b2" style="margin:0">⬆ رفع نسخة<input type="file" id="imp" accept=".json,application/json" class="hidden"></label></div>
+    </div>
+  </section>
+</div>
+
+<dialog id="dlg"><form method="dialog" id="pf">
+  <h2 id="dlgT">إضافة منتج</h2>
+  <div class="g">
+    <div class="full"><label for="fName">اسم الموديل *</label><input id="fName" class="ltr" required placeholder="iPhone 16 Pro Max"></div>
+    <div><label for="fBrand">الماركة</label><input id="fBrand" list="brandList" class="ltr" placeholder="Apple"><datalist id="brandList"></datalist></div>
+    <div><label for="fCat">القسم</label><select id="fCat"></select></div>
+    <div><label for="fCond">الحالة</label><select id="fCond"><option value="new">جديد</option><option value="used">مستعمل</option></select></div>
+    <div><label for="fPrice">السعر (ج.م) *</label><input id="fPrice" type="number" inputmode="numeric" min="0" step="1" required></div>
+    <div><label for="fStorage">المساحة / الحجم</label><input id="fStorage" class="ltr" placeholder="256GB"></div>
+    <div><label for="fColor">اللون</label><input id="fColor" class="ltr" placeholder="Black"></div>
+    <div><label for="fTax">الضريبة</label><select id="fTax"><option value="">—</option><option value="tax">عليه ضريبة</option><option value="exempt">معفي</option></select></div>
+    <div><label for="fSim">الشريحة</label><input id="fSim" list="simList" class="ltr" placeholder="e-SIM"><datalist id="simList"><option>e-SIM</option><option>Physical SIM</option><option>Dual SIM</option></datalist></div>
+    <div><label for="fBattery">صحة البطارية</label><input id="fBattery" class="ltr" placeholder="90%"></div>
+    <div><label for="fWarranty">الضمان</label><input id="fWarranty" placeholder="ضمان سنة"></div>
+    <div class="full"><label for="fNotes">ملاحظات</label><input id="fNotes" placeholder="بالعلبة / non box / Cycle 200"></div>
+    <div class="full"><label class="sw"><input type="checkbox" id="fAvail" checked> متوفر</label></div>
+    <div class="full hidden"><label for="fImg">صورة المنتج</label>
+      <div class="pv"><img id="fPrev" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="><div style="flex:1"><input id="fImg" type="file" accept="image/*"><p class="hint">الصورة بتتصغر أوتوماتيك قبل الرفع.</p><button type="button" class="del" id="fImgDel" style="min-height:36px;padding:4px 12px">إزالة الصورة</button></div></div>
+    </div>
+  </div>
+  <div class="acts" style="margin-top:16px;justify-content:flex-end"><button type="button" class="b2" id="fCancel">إلغاء</button><button type="submit" class="acc" id="fSave">حفظ</button></div>
+</form></dialog>
+
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const CATS=[["phones","موبايلات"],["tablets","تابلت"],["watches","ساعات"],["other","أخرى"]];
+const CAT_NAME=Object.fromEntries(CATS);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>Number(n||0).toLocaleString("en-US");
+const LS="beka_admin_cfg";
+const imgUrl=v=>{v=String(v||"");if(v.startsWith("images/"))return `https://raw.githubusercontent.com/${cfg.repo}/${cfg.branch}/${v}`;return /^(https:\/\/|data:image\/)/.test(v)?v:""};
+let cfg=null,sha=null,data=null,saved="",editId=null,pendingImg=null,removeImg=false;
+
+const store={get(){try{return JSON.parse(localStorage.getItem(LS))}catch{return null}},set(v){try{localStorage.setItem(LS,JSON.stringify(v))}catch{}},clear(){try{localStorage.removeItem(LS)}catch{}}};
+
+function toast(m,err){const t=$("toast");t.textContent=m;t.className="toast on"+(err?" err":"");clearTimeout(t._h);t._h=setTimeout(()=>t.className="toast",err?6000:3000)}
+const b64enc=bytes=>{let s="";for(let i=0;i<bytes.length;i+=0x8000)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));return btoa(s)};
+const b64dec=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,"")),c=>c.charCodeAt(0)));
+
+async function gh(path,opt={}){
+  const r=await fetch(`https://api.github.com/repos/${cfg.repo}/contents/${path}`+(opt.method?"":`?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`),{
+    method:opt.method||"GET",cache:"no-store",
+    headers:{Authorization:"Bearer "+cfg.token,Accept:"application/vnd.github+json","Content-Type":"application/json"},
+    body:opt.body?JSON.stringify(opt.body):undefined});
+  if(!r.ok){let m="";try{m=(await r.json()).message}catch{}throw new Error(r.status+" "+m)}
+  return r.json();
+}
+
+async function load(){
+  const j=await gh("products.json");
+  sha=j.sha;data=JSON.parse(b64dec(j.content));
+  data.settings=data.settings||{};data.products=Array.isArray(data.products)?data.products:[];
+  saved=JSON.stringify(data);
+}
+
+function dirty(){$("dirty").classList.toggle("on",JSON.stringify(data)!==saved)}
+
+async function publish(){
+  const btn=$("save");btn.disabled=true;btn.textContent="جاري النشر…";
+  try{
+    data.settings.updatedAt=new Date().toISOString();
+    const body=new TextEncoder().encode(JSON.stringify(data,null,1));
+    const j=await gh("products.json",{method:"PUT",body:{message:"تحديث المنتجات من لوحة التحكم",content:b64enc(body),sha,branch:cfg.branch}});
+    sha=j.content.sha;saved=JSON.stringify(data);dirty();
+    toast("✅ اتنشرت! التعديلات هتظهر على الموقع خلال دقيقة تقريباً.");
+  }catch(e){
+    if(String(e.message).startsWith("409")){toast("فيه تعديل اتعمل من جهاز تاني. حدّث الصفحة وجرب تاني.",1)}else toast("حصل خطأ في النشر: "+e.message,1);
+  }finally{btn.disabled=false;btn.textContent="💾 نشر التعديلات"}
+}
+
+function renderRows(){
+  const q=$("fq").value.trim().toLowerCase(),c=$("fcat").value,cd=$("fcond").value;
+  const list=data.products.filter(p=>(!c||p.category===c)&&(!cd||p.condition===cd)&&(!q||[p.name,p.brand,p.storage,p.color].join(" ").toLowerCase().includes(q)));
+  $("count").textContent=data.products.length;
+  $("rows").innerHTML=list.length?list.map(p=>{const img=imgUrl(p.image);return `<tr>
+    <td>${img?`<img class="th" src="${esc(img)}" alt="">`:'<span class="th"></span>'}</td>
+    <td><b class="ltr" style="display:inline-block">${esc(p.name)}</b><br><span class="hint ltr" style="display:inline-block">${esc([p.brand,p.storage,p.color].filter(Boolean).join(" • "))}</span> <span class="pill">${esc(CAT_NAME[p.category]||"")}</span></td>
+    <td>${p.condition==="used"?'<span class="pill u">مستعمل</span>':'<span class="pill n">جديد</span>'}</td>
+    <td class="n"><input class="pin" type="number" min="0" inputmode="numeric" data-price="${esc(p.id)}" value="${Number(p.price)||0}" aria-label="السعر"></td>
+    <td><label class="sw"><input type="checkbox" data-avail="${esc(p.id)}" ${p.available!==false?"checked":""}> ${p.available!==false?"متوفر":'<span class="pill x">غير متوفر</span>'}</label></td>
+    <td class="n"><span class="acts"><button class="b2" data-edit="${esc(p.id)}" style="min-height:38px;padding:4px 12px">تعديل</button><button class="b2" data-dup="${esc(p.id)}" style="min-height:38px;padding:4px 12px" title="نسخ">نسخ</button><button class="del" data-del="${esc(p.id)}" style="min-height:38px;padding:4px 12px">حذف</button></span></td>
+  </tr>`}).join(""):'<tr><td colspan="6" class="hint" style="text-align:center;padding:30px">مفيش منتجات. اضغط «إضافة موبايل / منتج».</td></tr>';
+  const brands=[...new Set(data.products.map(p=>p.brand).filter(Boolean).concat(["Apple","Samsung","Oppo","Xiaomi","Huawei","Honor","Infinix","Realme","Nokia","Sony","Lenovo","أخرى"]))];
+  $("brandList").innerHTML=brands.map(b=>`<option value="${esc(b)}">`).join("");
+}
+
+function fillSettings(){const s=data.settings;$("sName").value=s.storeName||"";$("sWa").value=s.whatsapp||"";$("sAddr").value=s.address||"";$("sAddr2").value=s.address2||"";$("sAbout").value=s.about||"";$("sPhones").value=(s.phones||[]).map(p=>(p.label?p.label+": ":"")+p.number).join("\n");const so=s.social||{};$("sIg").value=so.instagram||"";$("sFb").value=so.facebook||"";$("sTt").value=so.tiktok||"";$("sTicker").value=(s.ticker||[]).join("\n");$("who").textContent=cfg.repo+" @ "+cfg.branch}
+
+const F=["Name","Brand","Cat","Cond","Price","Storage","Color","Tax","Sim","Battery","Warranty","Notes"];
+const K={Name:"name",Brand:"brand",Cat:"category",Cond:"condition",Price:"price",Storage:"storage",Color:"color",Tax:"tax",Sim:"sim",Battery:"battery",Warranty:"warranty",Notes:"notes"};
+const blank="data:image/gif;base64,R0lGODlhAQABAAAAACw=";
+
+function openForm(p,copy){
+  editId=p&&!copy?p.id:null;pendingImg=null;removeImg=false;$("fImg").value="";
+  $("dlgT").textContent=editId?"تعديل منتج":"إضافة منتج";
+  for(const f of F){$("f"+f).value=p?(p[K[f]]??""):({Cat:"phones",Cond:"new",Tax:""}[f]??"")}
+  $("fAvail").checked=p?p.available!==false:true;
+  const img=p?imgUrl(p.image):"";
+  $("fPrev").src=img||blank;$("fImgDel").classList.toggle("hidden",!img);
+  if(copy&&p)$("fPrev").dataset.keep=p.image||"";else delete $("fPrev").dataset.keep;
+  $("dlg").showModal();$("fName").focus();
+}
+
+function resize(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const m=900,sc=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext("2d").drawImage(img,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(new Error("img")),"image/webp",.82);URL.revokeObjectURL(img.src)};img.onerror=()=>rej(new Error("صورة غير صالحة"));img.src=URL.createObjectURL(file)})}
+
+$("fImg").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{pendingImg=await resize(f);$("fPrev").src=URL.createObjectURL(pendingImg);$("fImgDel").classList.remove("hidden");removeImg=false}catch(err){toast(err.message,1)}});
+$("fImgDel").addEventListener("click",()=>{pendingImg=null;removeImg=true;$("fImg").value="";$("fPrev").src=blank;$("fImgDel").classList.add("hidden")});
+$("fCancel").addEventListener("click",()=>$("dlg").close());
+
+$("pf").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const name=$("fName").value.trim(),price=Number($("fPrice").value);
+  if(!name||!(price>=0)||$("fPrice").value===""){toast("اكتب اسم الموديل والسعر",1);return}
+  const existing=editId?data.products.find(p=>p.id===editId):null;
+  const id=editId||("p"+Date.now().toString(36)+Math.random().toString(36).slice(2,5));
+  const p={id};for(const f of F)p[K[f]]=$("f"+f).value.trim();
+  p.price=price;p.available=$("fAvail").checked;p.brand=p.brand||"أخرى";
+  p.image=removeImg?"":(existing?existing.image||"":$("fPrev").dataset.keep||"");
+  if(pendingImg){
+    const btn=$("fSave");btn.disabled=true;btn.textContent="جاري رفع الصورة…";
+    try{const path=`images/${id}-${Date.now().toString(36)}.webp`;const bytes=new Uint8Array(await pendingImg.arrayBuffer());
+      await gh(path,{method:"PUT",body:{message:"صورة منتج: "+name,content:b64enc(bytes),branch:cfg.branch}});p.image=path}
+    catch(err){toast("فشل رفع الصورة: "+err.message,1);btn.disabled=false;btn.textContent="حفظ";return}
+    btn.disabled=false;btn.textContent="حفظ";
+  }
+  if(existing)Object.assign(existing,p);else data.products.unshift(p);
+  $("dlg").close();renderRows();dirty();toast("اتحفظ. متنساش تضغط «نشر التعديلات».");
+});
+
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-edit],[data-dup],[data-del],[data-tab]");if(!t)return;
+  if(t.dataset.tab){document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",b===t));document.querySelectorAll("[data-panel]").forEach(p=>p.classList.toggle("hidden",p.dataset.panel!==t.dataset.tab));return}
+  const id=t.dataset.edit||t.dataset.dup||t.dataset.del;const p=data.products.find(x=>x.id===id);if(!p)return;
+  if(t.dataset.edit)openForm(p);
+  else if(t.dataset.dup)openForm(p,true);
+  else if(confirm("حذف "+p.name+"؟")){data.products=data.products.filter(x=>x.id!==id);renderRows();dirty()}
+});
+document.addEventListener("change",e=>{
+  const t=e.target;
+  if(t.dataset.price){const p=data.products.find(x=>x.id===t.dataset.price);if(p){p.price=Number(t.value)||0;dirty()}}
+  if(t.dataset.avail){const p=data.products.find(x=>x.id===t.dataset.avail);if(p){p.available=t.checked;renderRows();dirty()}}
+});
+["fq","fcat","fcond"].forEach(id=>$(id).addEventListener("input",renderRows));
+
+const DEF_BRANDS=["Apple","Samsung","Oppo","Xiaomi","Huawei","Honor","Realme","Vivo","Infinix","Tecno","Nokia","Sony","Lenovo"];
+let extraBrands=[];const localPrev={};
+function renderLogos(){
+  const L=data.settings.brandLogos||{};
+  const brands=[...new Set([...DEF_BRANDS,...data.products.map(p=>p.brand),...Object.keys(L),...extraBrands].filter(b=>b&&b!=="أخرى"))];
+  $("logoRows").innerHTML=brands.map(b=>{const u=L[b]?(localPrev[L[b]]||imgUrl(L[b])):"";return `<div class="lg">${u?`<img src="${esc(u)}" alt="">`:'<span class="ph"></span>'}<b>${esc(b)}</b>
+    <label class="b b2">${u?"تغيير":"رفع"}<input type="file" accept="image/png,image/svg+xml,image/webp,image/jpeg" class="hidden" data-logo="${esc(b)}"></label>
+    ${u?`<button class="del" data-unlogo="${esc(b)}" style="min-height:38px;padding:4px 10px">حذف</button>`:""}</div>`}).join("");
+}
+function toPng(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const m=160,w=img.naturalWidth||m,h=img.naturalHeight||m,sc=Math.min(m/w,m/h);const c=document.createElement("canvas");c.width=Math.max(1,Math.round(w*sc));c.height=Math.max(1,Math.round(h*sc));c.getContext("2d").drawImage(img,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(new Error("img")),"image/png");URL.revokeObjectURL(img.src)};img.onerror=()=>rej(new Error("صورة غير صالحة"));img.src=URL.createObjectURL(file)})}
+document.addEventListener("change",async e=>{
+  const b=e.target.dataset&&e.target.dataset.logo;if(!b)return;const f=e.target.files[0];if(!f)return;
+  toast("جاري رفع لوجو "+b+"…");
+  try{const blob=await toPng(f);const path=`images/brand-${b.toLowerCase().replace(/[^a-z0-9]+/g,"-")||"x"}-${Date.now().toString(36)}.png`;
+    await gh(path,{method:"PUT",body:{message:"لوجو ماركة: "+b,content:b64enc(new Uint8Array(await blob.arrayBuffer())),branch:cfg.branch}});
+    localPrev[path]=URL.createObjectURL(blob);data.settings.brandLogos=Object.assign({},data.settings.brandLogos,{[b]:path});renderLogos();dirty();toast("اترفع. اضغط «نشر التعديلات».")}
+  catch(err){toast("فشل رفع اللوجو: "+err.message,1)}
+});
+document.addEventListener("click",e=>{const t=e.target.closest("[data-unlogo]");if(!t)return;const L=Object.assign({},data.settings.brandLogos);delete L[t.dataset.unlogo];data.settings.brandLogos=L;renderLogos();dirty()});
+$("addBrand").addEventListener("click",()=>{const v=$("newBrand").value.trim();if(v){extraBrands.push(v);$("newBrand").value="";renderLogos()}});
+$("add").addEventListener("click",()=>openForm(null));
+$("save").addEventListener("click",publish);
+$("discard").addEventListener("click",()=>{data=JSON.parse(saved);renderRows();fillSettings();renderLogos();dirty()});
+const parsePhones=v=>v.split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.match(/^(.*?)[:：]\s*([+\d][\d\s-]*)$/);return m?{label:m[1].trim(),number:m[2].replace(/\s/g,"")}:{label:"",number:l.replace(/[^\d+]/g,"")}}).filter(p=>p.number);
+const cleanUrl=v=>{v=v.trim();if(!v)return "";if(!/^https?:\/\//i.test(v))v="https://"+v;return v.replace(/^http:/i,"https:")};
+$("sApply").addEventListener("click",()=>{Object.assign(data.settings,{storeName:$("sName").value.trim(),whatsapp:$("sWa").value.replace(/\D/g,""),address:$("sAddr").value.trim(),address2:$("sAddr2").value.trim(),about:$("sAbout").value.trim(),phones:parsePhones($("sPhones").value),social:{instagram:cleanUrl($("sIg").value),facebook:cleanUrl($("sFb").value),tiktok:cleanUrl($("sTt").value)},ticker:$("sTicker").value.split("\n").map(x=>x.trim()).filter(Boolean)});dirty();toast("اتطبق. اضغط «نشر التعديلات».")});
+$("logout").addEventListener("click",()=>{store.clear();location.reload()});
+$("exp").addEventListener("click",()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:"application/json"}));a.download="beka-products-"+new Date().toISOString().slice(0,10)+".json";a.click()});
+$("imp").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.products))throw 0;data={settings:d.settings||data.settings,products:d.products};renderRows();fillSettings();dirty();toast("اترفعت. راجع واضغط «نشر التعديلات».")}catch{toast("الملف ده مش نسخة صحيحة",1)}e.target.value=""});
+window.addEventListener("beforeunload",e=>{if(data&&JSON.stringify(data)!==saved){e.preventDefault();e.returnValue=""}});
+
+$("fcat").innerHTML+=CATS.map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+$("fCat").innerHTML=CATS.map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+
+async function start(){
+  cfg=store.get();
+  if(!cfg){
+    const m=location.hostname.match(/^([^.]+)\.github\.io$/i);
+    if(m){const seg=location.pathname.split("/").filter(Boolean)[0];$("cRepo").value=m[1]+"/"+(seg&&!seg.endsWith(".html")?seg:m[1]+".github.io")}
+    $("connect").classList.remove("hidden");return;
+  }
+  try{await load();$("connect").classList.add("hidden");$("app").classList.remove("hidden");renderRows();fillSettings();renderLogos();dirty()}
+  catch(e){store.clear();$("connect").classList.remove("hidden");toast("مقدرتش أدخل: "+e.message+" — اتأكد من اسم الـ repo والتوكن.",1)}
+}
+$("cGo").addEventListener("click",()=>{const repo=$("cRepo").value.trim().replace(/^https?:\/\/github\.com\//,"").replace(/\/$/,""),token=$("cToken").value.trim(),branch=$("cBranch").value.trim()||"main";
+  if(!/^[\w.-]+\/[\w.-]+$/.test(repo)||!token){toast("اكتب اسم الـ repo بالشكل username/repo والتوكن",1);return}
+  store.set({repo,token,branch});start()});
+start();
+}
+</script>
+</body>
+</html>
