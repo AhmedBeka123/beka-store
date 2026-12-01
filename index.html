@@ -431,16 +431,17 @@ function applySettings(){
   $("waTop").href=waLink("السلام عليكم، عايز أستفسر عن منتج");
 }
 
+function toTop(){const s=$("brands").parentElement,bar=document.querySelector(".bar");const y=s.getBoundingClientRect().top+scrollY-bar.getBoundingClientRect().bottom-4;if(scrollY>y+1)scrollTo({top:Math.max(0,y),behavior:"smooth"})}
 document.addEventListener("click",e=>{
-  const c=e.target.closest("[data-cat]");if(c){st.cat=c.dataset.cat;st.brand="all";render();return}
-  const b=e.target.closest("[data-brand]");if(b){st.brand=b.dataset.brand;render();return}
-  const s=e.target.closest("[data-cond]");if(s){st.cond=s.dataset.cond;document.querySelectorAll("[data-cond]").forEach(x=>x.setAttribute("aria-pressed",x===s));movePill();render()}
+  const c=e.target.closest("[data-cat]");if(c){st.cat=c.dataset.cat;st.brand="all";render();toTop();return}
+  const b=e.target.closest("[data-brand]");if(b){st.brand=b.dataset.brand;render();toTop();return}
+  const s=e.target.closest("[data-cond]");if(s){st.cond=s.dataset.cond;document.querySelectorAll("[data-cond]").forEach(x=>x.setAttribute("aria-pressed",x===s));movePill();render();toTop()}
 });
 $("q").addEventListener("input",e=>{st.q=e.target.value;render()});
 const sBtn=$("sortBtn"),sMenu=$("smenu");
 function sortMenu(open,kb){sMenu.hidden=!open;sBtn.setAttribute("aria-expanded",open);if(open&&kb){(sMenu.querySelector('[aria-selected="true"]')||sMenu.firstElementChild).focus()}}
 sBtn.addEventListener("click",e=>{e.stopPropagation();sortMenu(sMenu.hidden,e.detail===0)});
-function pickSort(li,kb){st.sort=li.dataset.sort;sMenu.querySelectorAll("li").forEach(x=>x.setAttribute("aria-selected",x===li));$("sortLbl").textContent=st.sort==="asc"?"الأرخص":st.sort==="desc"?"الأغلى":"السعر";$("sortw").classList.toggle("on",!!st.sort);sortMenu(false);if(kb)sBtn.focus();render()}
+function pickSort(li,kb){st.sort=li.dataset.sort;sMenu.querySelectorAll("li").forEach(x=>x.setAttribute("aria-selected",x===li));$("sortLbl").textContent=st.sort==="asc"?"الأرخص":st.sort==="desc"?"الأغلى":"السعر";$("sortw").classList.toggle("on",!!st.sort);sortMenu(false);if(kb)sBtn.focus();render();toTop()}
 sMenu.addEventListener("click",e=>{const li=e.target.closest("li");if(li)pickSort(li)});
 sMenu.addEventListener("keydown",e=>{const items=[...sMenu.children],i=items.indexOf(document.activeElement);
   if(e.key==="ArrowDown"){e.preventDefault();items[(i+1)%items.length].focus()}else if(e.key==="ArrowUp"){e.preventDefault();items[(i-1+items.length)%items.length].focus()}
