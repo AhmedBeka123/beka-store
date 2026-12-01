@@ -243,7 +243,7 @@ body::before{display:none!important}
 .ft-loc:hover .ft-map{color:#fff}
 .ft-copy{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px}
 .ft-dev{color:var(--mute);text-decoration:none;font-size:13px}
-.ft-dev b{color:#e2b866;font:400 26px/1 "Great Vibes",cursive;letter-spacing:.3px;margin-inline-start:4px;vertical-align:-3px}
+.ft-dev b{color:#e2b866;font:400 19px/1 "Great Vibes",cursive;letter-spacing:.2px;margin-inline-start:3px;vertical-align:-2px}
 .ft-dev:hover b{text-decoration:underline}
 .ft-logo{font-size:22px;margin-bottom:4px}.ft-logo svg{width:32px;height:32px}
 .ft-loc:hover #fAddr1{text-decoration:underline;text-underline-offset:4px;color:#e2b866}
@@ -399,7 +399,7 @@ function ticker(){
 }
 let tkT;addEventListener("resize",()=>{clearTimeout(tkT);tkT=setTimeout(()=>{if(data.settings&&Math.max(innerWidth,(screen&&screen.width)||0)>(ticker.last||0))ticker()},200)});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(data.settings)ticker()});
-const DEV_WA="200114248965";
+const DEV_WA="201142489653";
 function applySettings(){
   const s=data.settings;ticker();
   if(s.storeName){const parts=String(s.storeName).split(" ");$("storeName").innerHTML=esc(parts[0])+(parts.length>1?" <b>"+esc(parts.slice(1).join(" "))+"</b>":"");$("fNameTxt").innerHTML=$("storeName").innerHTML;$("fcopy").textContent=s.storeName;document.title=s.storeName}
