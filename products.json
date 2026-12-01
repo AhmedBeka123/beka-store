@@ -4,7 +4,7 @@
   "tagline": "موبايلات جديدة ومستعملة بأفضل سعر",
   "whatsapp": "2001115252208",
   "address": "القاهرة، مصر",
-  "updatedAt": "2026-12-01T02:41:38.427Z",
+  "updatedAt": "2026-12-01T13:54:13.025Z",
   "ticker": [
    "ضمان على كل الأجهزة",
    "أحسن أسعار في السوق",
@@ -30,7 +30,8 @@
    "Oppo": "images/brand-oppo-mx43bj7n.png",
    "Xiaomi": "images/brand-xiaomi-mx43bnrs.png",
    "Infinix": "images/brand-infinix-mx43c241.png"
-  }
+  },
+  "mapUrl": "https://maps.app.goo.gl/eP7MVobeV7zLXDBM8?g_st=ic"
  },
  "products": [
   {
