@@ -4,7 +4,7 @@
   "tagline": "موبايلات جديدة ومستعملة بأفضل سعر",
   "whatsapp": "2001115252208",
   "address": "القاهرة، مصر",
-  "updatedAt": "2026-12-01T09:22:10.775Z",
+  "updatedAt": "2026-12-01T02:23:59.293Z",
   "ticker": [
    "ضمان على كل الأجهزة",
    "أحسن أسعار في السوق",
@@ -37,14 +37,15 @@
    "condition": "used",
    "price": 45000,
    "storage": "256",
-   "color": "سيلفير",
+   "color": "Silver",
    "tax": "exempt",
    "sim": "شريحه",
    "battery": "٨٦",
    "warranty": "١٠ ايام",
    "notes": "بالعلبة والوصله",
    "available": true,
-   "image": ""
+   "image": "",
+   "box": false
   },
   {
    "id": "p1",
