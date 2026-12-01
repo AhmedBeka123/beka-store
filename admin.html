@@ -125,6 +125,7 @@ code{background:#DEE1E4;padding:1px 6px;border-radius:6px;direction:ltr;display:
         <div><label for="sAddr">العنوان (المدينة / المنطقة)</label><input id="sAddr" placeholder="6 أكتوبر، الجيزة"></div>
         <div><label for="sAddr2">العنوان بالتفصيل</label><input id="sAddr2" placeholder="الشارع، المول، علامة مميزة"></div>
         <div class="full"><label for="sPhones">أرقام التواصل</label><textarea id="sPhones" rows="4" class="ltr" style="direction:rtl;text-align:right" placeholder="مبيعات: 01000000000"></textarea><p class="hint">كل رقم في سطر بالشكل ده: <code>مبيعات: 01000000000</code>. أول رقم هو اللي زرار «اتصل» في الموبايل بيتصل بيه.</p></div>
+        <div><label for="sMap">لينك اللوكيشن (Google Maps)</label><input id="sMap" class="ltr" placeholder="https://maps.app.goo.gl/..."></div>
         <div><label for="sIg">لينك Instagram</label><input id="sIg" class="ltr" placeholder="https://instagram.com/..."></div>
         <div><label for="sFb">لينك Facebook</label><input id="sFb" class="ltr" placeholder="https://facebook.com/..."></div>
         <div><label for="sTt">لينك TikTok</label><input id="sTt" class="ltr" placeholder="https://tiktok.com/@..."></div>
@@ -239,7 +240,7 @@ function renderRows(){
   $("brandList").innerHTML=brands.map(b=>`<option value="${esc(b)}">`).join("");
 }
 
-function fillSettings(){const s=data.settings;$("sName").value=s.storeName||"";$("sWa").value=s.whatsapp||"";$("sAddr").value=s.address||"";$("sAddr2").value=s.address2||"";$("sAbout").value=s.about||"";$("sPhones").value=(s.phones||[]).map(p=>(p.label?p.label+": ":"")+p.number).join("\n");const so=s.social||{};$("sIg").value=so.instagram||"";$("sFb").value=so.facebook||"";$("sTt").value=so.tiktok||"";$("sTicker").value=(s.ticker||[]).join("\n");$("who").textContent=cfg.repo+" @ "+cfg.branch}
+function fillSettings(){const s=data.settings;$("sName").value=s.storeName||"";$("sWa").value=s.whatsapp||"";$("sAddr").value=s.address||"";$("sAddr2").value=s.address2||"";$("sMap").value=s.mapUrl||"";$("sAbout").value=s.about||"";$("sPhones").value=(s.phones||[]).map(p=>(p.label?p.label+": ":"")+p.number).join("\n");const so=s.social||{};$("sIg").value=so.instagram||"";$("sFb").value=so.facebook||"";$("sTt").value=so.tiktok||"";$("sTicker").value=(s.ticker||[]).join("\n");$("who").textContent=cfg.repo+" @ "+cfg.branch}
 
 const F=["Name","Brand","Cat","Cond","Price","Storage","Color","Tax","Sim","Battery","Warranty","Notes"];
 const K={Name:"name",Brand:"brand",Cat:"category",Cond:"condition",Price:"price",Storage:"storage",Color:"color",Tax:"tax",Sim:"sim",Battery:"battery",Warranty:"warranty",Notes:"notes"};
@@ -324,7 +325,7 @@ $("save").addEventListener("click",publish);
 $("discard").addEventListener("click",()=>{data=JSON.parse(saved);renderRows();fillSettings();renderLogos();dirty()});
 const parsePhones=v=>v.split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.match(/^(.*?)[:：]\s*([+\d][\d\s-]*)$/);return m?{label:m[1].trim(),number:m[2].replace(/\s/g,"")}:{label:"",number:l.replace(/[^\d+]/g,"")}}).filter(p=>p.number);
 const cleanUrl=v=>{v=v.trim();if(!v)return "";if(!/^https?:\/\//i.test(v))v="https://"+v;return v.replace(/^http:/i,"https:")};
-$("sApply").addEventListener("click",()=>{Object.assign(data.settings,{storeName:$("sName").value.trim(),whatsapp:$("sWa").value.replace(/\D/g,""),address:$("sAddr").value.trim(),address2:$("sAddr2").value.trim(),about:$("sAbout").value.trim(),phones:parsePhones($("sPhones").value),social:{instagram:cleanUrl($("sIg").value),facebook:cleanUrl($("sFb").value),tiktok:cleanUrl($("sTt").value)},ticker:$("sTicker").value.split("\n").map(x=>x.trim()).filter(Boolean)});dirty();toast("اتطبق. اضغط «نشر التعديلات».")});
+$("sApply").addEventListener("click",()=>{Object.assign(data.settings,{storeName:$("sName").value.trim(),whatsapp:$("sWa").value.replace(/\D/g,""),address:$("sAddr").value.trim(),address2:$("sAddr2").value.trim(),mapUrl:cleanUrl($("sMap").value),about:$("sAbout").value.trim(),phones:parsePhones($("sPhones").value),social:{instagram:cleanUrl($("sIg").value),facebook:cleanUrl($("sFb").value),tiktok:cleanUrl($("sTt").value)},ticker:$("sTicker").value.split("\n").map(x=>x.trim()).filter(Boolean)});dirty();toast("اتطبق. اضغط «نشر التعديلات».")});
 $("logout").addEventListener("click",()=>{store.clear();location.reload()});
 $("exp").addEventListener("click",()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:"application/json"}));a.download="beka-products-"+new Date().toISOString().slice(0,10)+".json";a.click()});
 $("imp").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.products))throw 0;data={settings:d.settings||data.settings,products:d.products};renderRows();fillSettings();dirty();toast("اترفعت. راجع واضغط «نشر التعديلات».")}catch{toast("الملف ده مش نسخة صحيحة",1)}e.target.value=""});
