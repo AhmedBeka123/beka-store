@@ -368,11 +368,15 @@ function ticker(){
   const dot='<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 10 5 5 10 0 5z" fill="currentColor"/></svg>';
   const one=items.map(t=>`<span class="tk-item">${esc(t)}${dot}</span>`).join("");
   const track=$("tkTrack");track.innerHTML=one;
-  let half=one,w=track.scrollWidth||1,n=1;
-  while(w*n<Math.max(innerWidth,1200)*1.2&&n<30){n++}
-  half=one.repeat(n);track.innerHTML=half+half;
+  const w=Math.max(track.scrollWidth,track.getBoundingClientRect().width,1);
+  const need=Math.max(innerWidth,document.documentElement.clientWidth,(screen&&screen.width)||0,1200)*1.5;
+  const n=Math.min(60,Math.max(1,Math.ceil(need/w)));
+  track.innerHTML=one.repeat(n)+one.repeat(n);
   document.documentElement.style.setProperty("--tkd",Math.max(12,Math.round(w*n/60))+"s");
+  ticker.last=Math.max(innerWidth,(screen&&screen.width)||0);
 }
+let tkT;addEventListener("resize",()=>{clearTimeout(tkT);tkT=setTimeout(()=>{if(data.settings&&Math.max(innerWidth,(screen&&screen.width)||0)>(ticker.last||0))ticker()},200)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(data.settings)ticker()});
 function applySettings(){
   const s=data.settings;ticker();
   if(s.storeName){const parts=String(s.storeName).split(" ");$("storeName").innerHTML=esc(parts[0])+(parts.length>1?" <b>"+esc(parts.slice(1).join(" "))+"</b>":"");$("fname").textContent=s.storeName;$("fcopy").textContent=s.storeName;document.title=s.storeName}
