@@ -161,11 +161,11 @@ code{background:#DEE1E4;padding:1px 6px;border-radius:6px;direction:ltr;display:
     <div><label for="fStorage">المساحة / الحجم</label><input id="fStorage" class="ltr" placeholder="256GB"></div>
     <div><label for="fColor">اللون</label><input id="fColor" class="ltr" placeholder="Black"></div>
     <div><label for="fTax">الضريبة</label><select id="fTax"><option value="">—</option><option value="tax">عليه ضريبة</option><option value="exempt">معفي</option></select></div>
-    <div><label for="fSim">الشريحة</label><input id="fSim" list="simList" class="ltr" placeholder="e-SIM"><datalist id="simList"><option>e-SIM</option><option>Physical SIM</option><option>Dual SIM</option></datalist></div>
+    <div><label for="fSim">الشريحة</label><select id="fSim"><option value="">—</option><option value="e-SIM">e-SIM</option><option value="Physical SIM">Physical SIM</option><option value="Physical SIM + e-SIM">Physical SIM + e-SIM</option><option value="Dual SIM">Dual SIM</option></select></div>
     <div><label for="fBattery">صحة البطارية</label><input id="fBattery" class="ltr" placeholder="90%"></div>
     <div><label for="fWarranty">الضمان</label><input id="fWarranty" placeholder="ضمان سنة"></div>
     <div class="full"><label for="fNotes">ملاحظات</label><input id="fNotes" placeholder="بالعلبة / non box / Cycle 200"></div>
-    <div class="full"><label class="sw"><input type="checkbox" id="fAvail" checked> متوفر</label></div>
+    <div class="full acts" style="gap:22px"><label class="sw"><input type="checkbox" id="fAvail" checked> متوفر</label><label class="sw"><input type="checkbox" id="fBox" checked> بالعلبة</label></div>
     <div class="full hidden"><label for="fImg">صورة المنتج</label>
       <div class="pv"><img id="fPrev" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="><div style="flex:1"><input id="fImg" type="file" accept="image/*"><p class="hint">الصورة بتتصغر أوتوماتيك قبل الرفع.</p><button type="button" class="del" id="fImgDel" style="min-height:36px;padding:4px 12px">إزالة الصورة</button></div></div>
     </div>
@@ -250,6 +250,8 @@ function openForm(p,copy){
   $("dlgT").textContent=editId?"تعديل منتج":"إضافة منتج";
   for(const f of F){$("f"+f).value=p?(p[K[f]]??""):({Cat:"phones",Cond:"new",Tax:""}[f]??"")}
   $("fAvail").checked=p?p.available!==false:true;
+  $("fBox").checked=p?p.box!==false&&!(p.box===undefined&&p.condition==="used"):true;
+  {const sv=p?String(p.sim||""):"",sel=$("fSim");if(sv&&![...sel.options].some(o=>o.value===sv)){const o=document.createElement("option");o.value=o.textContent=sv;sel.appendChild(o)}sel.value=sv}
   const img=p?imgUrl(p.image):"";
   $("fPrev").src=img||blank;$("fImgDel").classList.toggle("hidden",!img);
   if(copy&&p)$("fPrev").dataset.keep=p.image||"";else delete $("fPrev").dataset.keep;
@@ -269,7 +271,7 @@ $("pf").addEventListener("submit",async e=>{
   const existing=editId?data.products.find(p=>p.id===editId):null;
   const id=editId||("p"+Date.now().toString(36)+Math.random().toString(36).slice(2,5));
   const p={id};for(const f of F)p[K[f]]=$("f"+f).value.trim();
-  p.price=price;p.available=$("fAvail").checked;p.brand=p.brand||"أخرى";
+  p.price=price;p.available=$("fAvail").checked;p.box=$("fBox").checked;p.brand=p.brand||"أخرى";
   p.image=removeImg?"":(existing?existing.image||"":$("fPrev").dataset.keep||"");
   if(pendingImg){
     const btn=$("fSave");btn.disabled=true;btn.textContent="جاري رفع الصورة…";
