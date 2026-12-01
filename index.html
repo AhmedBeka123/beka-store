@@ -113,7 +113,7 @@ header{position:relative;display:flex;align-items:center;justify-content:space-b
 main{padding:0 0 64px}
 .sec{margin-top:48px}.sec:first-child{margin-top:28px}
 .bar{margin-top:0}
-.tk{position:sticky;top:0;z-index:6;height:36px;overflow:hidden;background:linear-gradient(90deg,#9c7128,#e2b866 30%,#f3d595 50%,#e2b866 70%,#9c7128);color:#0E1D21;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.tk{position:sticky;top:0;z-index:6;height:36px;overflow:hidden;direction:ltr;background:linear-gradient(90deg,#9c7128,#e2b866 30%,#f3d595 50%,#e2b866 70%,#9c7128);color:#0E1D21;box-shadow:0 2px 10px rgba(0,0,0,.3)}
 .tk[hidden]{display:none}
 .tk-track{display:flex;width:max-content;height:100%;align-items:center;direction:ltr;animation:tk var(--tkd,30s) linear infinite}
 .tk:hover .tk-track{animation-play-state:paused}
@@ -183,6 +183,10 @@ main{padding:0 0 64px}
 @media(max-width:700px){.hero{grid-template-columns:1fr;padding-top:4px}.art{order:-1;height:180px}.tools{flex-wrap:wrap}.search{flex-basis:100%;order:3}.tools{gap:6px}.seg button{padding:7px 10px}.tab{min-width:68px;padding:8px 8px 12px}.hbtn span{display:none}}
 @media(prefers-reduced-motion:no-preference){.card{animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
 
+/* ===== LAYOUT: footer at bottom ===== */
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+body>main{flex:1 0 auto;width:100%}
+body>.wrap,body>.hd,body>.bar,body>.tk,body>.ft{width:100%;flex:none}
 /* ===== DASHBOARD COLORS ===== */
 :root{--bg:#E9EBED;--card:#fff;--card2:#EEF0F2;--line:#CDD1D5;--ink:#0E1D21;--mute:#5E6469;--acc:#24535B;--ico:#24535B;--gold:#24535B;--goldg:linear-gradient(90deg,#24535B,#24535B);--gb:linear-gradient(#CDD1D5,#CDD1D5);--glow:0 0 0 1px #24535B}
 body{background:#E9EBED!important}
